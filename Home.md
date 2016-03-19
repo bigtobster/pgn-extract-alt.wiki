@@ -68,4 +68,4 @@ _Yes! Just create a pull request._
 
 **I'm stuck. Where can I get help?**
 
-_If PGN-Extract-Alt is missing a piece of functionality that you need, consider extending it. Alternatively, do check out the original [PGN-Extract](https://www.cs.kent.ac.uk/people/staff/djb/pgn-extract/). If you've having difficulties extending PGN-Extract-Alt, contact the developers. The contact information is on the README._
+_If PGN-Extract-Alt is missing a piece of functionality that you need, consider extending it. Alternatively, do check out the original [PGN-Extract](https://www.cs.kent.ac.uk/people/staff/djb/pgn-extract/). If you've having difficulties extending PGN-Extract-Alt, contact the developers. The contact information is on the [README](https://github.com/bigtobster/pgn-extract-alt/blob/master/README.md)._
