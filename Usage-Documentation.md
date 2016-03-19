@@ -28,7 +28,9 @@ Examples:
 
 ##Commands List
 
-All options wrapped with `[...]` are optional. The options are not order sensitive but must come after the command.
+_All options wrapped with `[...]` are optional. The options are not order sensitive but must come after the command._
+
+***
 
 #####`clear`/`cls`
 
@@ -61,17 +63,19 @@ Quit the application
 
 #####`export --FilePath <Path_To_File>`
 
-Exports the current games to a new PGN file. The assumption is that the value for `FilePath`` does not exist (it will be created for you). If it does exist, PGN-Extract-Alt will attempt to overwrite that file. It is recommended that you end the file with `.pgn` (i.e. `--FilePath output/myNewPgnFile.pgn`).
+Exports the current games to a new PGN file. The assumption is that the value for `FilePath` does not exist (it will be created for you). If it does exist, PGN-Extract-Alt will attempt to overwrite that file. It is recommended that you end the file with `.pgn` (i.e. `--FilePath output/myNewPgnFile.pgn`).
 
 ***
 
 #####`filter-duplicates`
 
-Removes any duplicate games from the currently loaded set of games. For example, the tuple <a,a,b,c> will become \<a,b,c\>.
+Removes any duplicate games from the currently loaded set of games. For example, the tuple \<a,a,b,c\> will become \<a,b,c\>.
+
+***
 
 #####`help`
 
-Displays helpful information about all of the commands available in the application
+Displays helpful information about all of the commands available in the application.
 
 ***
 
@@ -81,7 +85,7 @@ Imports games from a PGN file. Note that the value for `FilePath` must be an exi
 
 ***
 
-#####`insert-tag --TagKey <Tag_To_Insert_Or_Update> --TagValue <New_Value_For_Tag` [--Force <true/false>]`
+#####`insert-tag --TagKey <Tag_To_Insert_Or_Update> --TagValue <New_Value_For_Tag [--Force <true/false>]`
 
 Will insert a value for a tag for all currently loaded games. The `Force` parameter will overwrite any existing values. The default value for `Force` is `false`. For example, to make all loaded games have the white player called "Chuck Norris", run the command `insert-tag --TagKey White --TagValue "Chuck Norris" --Force true`. Note that only certain tags are currently supported. To see the range of tags that can be edited, see `list-writable-tags`. If you are inserting a value for a tag and it is not appearing in your exported PGN, make sure that the tag you are inserting is in the `list-writable-tags` list.
 
@@ -89,7 +93,7 @@ Will insert a value for a tag for all currently loaded games. The `Force` parame
 
 #####`isolate-duplicates`
 
-Removes any non-duplicated games leaving only the duplicated ones. The opposite to `purge-duplicates`. For example, the tuple <a,a,b,c> will become \<a,a\>.
+Removes any non-duplicated games leaving only the duplicated ones. The opposite to `purge-duplicates`. For example, the tuple \<a,a,b,c\> will become \<a,a\>.
 
 ***
 
@@ -107,7 +111,7 @@ Removes all games which have a plycount greater than the value for `GreaterThan`
 
 #####`purge-duplicates`
 
-Removes all games which have a duplicate leaving only the games that were never duplicated. The opposite to `isolate-duplicates`. For example, the tuple <a,a,b,c> will become \<b,c\>.
+Removes all games which have a duplicate leaving only the games that were never duplicated. The opposite to `isolate-duplicates`. For example, the tuple \<a,a,b,c\> will become \<b,c\>.
 
 ***
 
@@ -117,7 +121,7 @@ Resets the application. All data/changes on games which have been imported but n
 
 ***
 
-#####`result-filter` [--FilterBlackWins <true/false>] [--FilterDraws <true/false>/ [--FilterUnresolved <true/false>] [--FilterWhiteWins <true/false>]`
+#####`result-filter [--FilterBlackWins <true/false>] [--FilterDraws <true/false>] [--FilterUnresolved <true/false>] [--FilterWhiteWins <true/false>]`
 
 Note that whilst all parameters are optional for this command, the absence of any parameter will not filter any games. Multiple filters can be used at the same time and they are combined with a logical `OR`. For example, the filter out all games which are either a draw or unresolved, run `result-filter --FilterDraws true --FilterUnresolved true`.
 
