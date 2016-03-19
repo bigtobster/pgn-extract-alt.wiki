@@ -56,9 +56,16 @@ Once you have successfully built the application, simplify navigate to `target` 
 ## FAQs
 **What is Engine Correlation Evaluation?**
 
-
 _A full explanation can be found [here](https://github.com/bigtobster/pgn-extract-alt/wiki/Machine-Correlation-Functionality)_
+
+***
 
 **Can I contribute?**
 
 _Yes! Just create a pull request._
+
+***
+
+**I'm stuck. Where can I get help?**
+
+_If PGN-Extract-Alt is missing a piece of functionality that you need, consider extending it. Alternatively, do check out the original [PGN-Extract](https://www.cs.kent.ac.uk/people/staff/djb/pgn-extract/). If you've having difficulties extending PGN-Extract-Alt, contact the developers. The contact information is on the README.
