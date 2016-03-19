@@ -20,6 +20,7 @@ If you want to extend PGN-Extract-Alt, you will need to download and/or install 
 * [Spring Framework](https://en.wikipedia.org/wiki/Spring_Framework)
 * [Spring Shell](http://docs.spring.io/spring-shell/docs/current/reference/pdf/spring-shell-reference.pdf)
 * [Chesspresso](http://www.chesspresso.org/)
+* [UCI Interface](http://download.shredderchess.com/div/uci.zip)
 
 ####PGN-Extract-Alt API Documentation
 
@@ -66,8 +67,55 @@ The source code is divided into 4 distinct packages:
 
 ####Contexts
 
+PGN-Extract-Alt makes use of Context classes. Context classes such as [ChessContext](https://github.com/bigtobster/pgn-extract-alt/blob/master/src/main/java/com/bigtobster/pgnextractalt/chess/ChessContext.java) and [TestCommandContext](https://github.com/bigtobster/pgn-extract-alt/blob/master/src/test/java/com/bigtobster/pgnextractalt/commands/TestCommandContext.java) hold core bits of data and functionality for a package that are then shared across the classes. This increases code reuse and reduces the mental burden of having to remember which particular utility belongs in a certain class. It is recommended that developers make good use of the Context classes and extend them as appropriate.
+
 ####Engine Interaction
 
-####Exporting JARs
+PGN-Extract-Alt has a copy of the strong, open-source [Stockfish](https://stockfishchess.org/) chess engine bundled with it. This is hoped to be abstracted away [in the future](https://github.com/bigtobster/pgn-extract-alt/issues/8). Stockfish uses the [UCI interface](http://download.shredderchess.com/div/uci.zip). The `uciEngine` class interacts with the Stockfish engine through UCI commands. Developers should run a local copy of Stockfish. There are versions available for all popular operating systems. 
+
+####Exporting, Committing and Pushes
+
+Developers should ensure that all pushes contain the following:
+
+* The latest version of the JAR
+* Updates to the site including the SureFire reports
+* Updates to the documentation
+* Tests for all the changes
+* The new code
+
+Maven makes this process very, very easy! Simply run `mvn clean`, `mvn site`, `mvn package`, add all generated files to the Git changelist and the commit and push. No excuses! :)
 
 ####Testing
+
+Considerable effort has been made to ensure that testing is a quick, simple and easy process in PGN-Extract-Alt. As a rule, you need to test 2 things for new functionality:
+
+1. The CLI interface for the function (see the Commands package)
+2. The new function logic (see the Chess/Filters packages)
+
+PGN-Extract-Alt uses the popular and well documented JUnit testing framework. Whilst all testing is currently sequential, note that this will hopefully be made concurrent in the future. Therefore, ensure that all JUnit test methods are thread/concurrency safe.
+
+Testing a Spring Shell command follows this pattern:
+
+//Create a new instance of PGN-Extract-Alt
+`final TestCommandContext testCommandContext = new TestCommandContext();`
+//Import test game(s)
+`testCommandContext.loadPGN(TestContext.SINGLE_PGN);`
+//Construct a command (which may or may not be valid)
+`String finalCommand = EvaluateCommandsTest.buildEvaluateMachineCorrelationCommand(- 25, 10, true);`
+//Run the command
+`String actualOutput = testCommandContext.executeValidCommand(finalCommand);`
+//Predict the output
+`String predictedOutput = EvaluateCommands.FAILED_EVALUATION + EvaluateCommandsTest.SPACE + EvaluateCommands.DEPTH_OPTION + EvaluateCommandsTest.SPACE + EvaluateCommand.PARAMETER_MUST_BE_GREATER_THAN_0;`
+//Test the output
+`TestCommandContext.assertOutputMatchesPredicted(actualOutput, predictedOutput);`
+
+####Test Games
+
+###Filter Development Pattern
+
+###Game Modifier Development Pattern
+
+####`spring-shell-plugin.xml`
+This [document](https://github.com/bigtobster/pgn-extract-alt/blob/master/src/main/resources/META-INF/spring/spring-shell-plugin.xml) defines the beans used in the Spring Shell. Components are parts of the Spring Shell and are unlikely to require extension beyond what has already been created. However, any new classes added to the `chess` package should be registered as a bean in this document. Note the syntax:
+
+`<bean id="variableName" class="BeanClass"/>` i.e. `<bean id="chessEvaluator" class="com.bigtobster.pgnextractalt.chess.ChessEvaluator"/>`
