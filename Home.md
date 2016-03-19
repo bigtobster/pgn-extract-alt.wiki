@@ -20,6 +20,30 @@ For more information, see the Usage Documentation.
 
 ##Getting Started
 
+####Pre-requisites
+
+You should have the [Java Runtime Environment](http://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html) installed. If you want to build from source, you should also install both [Git](https://git-scm.com/) and [Maven])(https://maven.apache.org/).
+
+####Installation
+
+Simply go [here](https://github.com/bigtobster/pgn-extract-alt/tree/master/target) and download the JAR file. The JAR is entirely self contained. No further installation is necessary.
+
+####Running
+
+Open a Terminal window/Command Prompt. Navigate to the directory where the JAR has been download to then simply type the following command:
+
+`java -jar <INSERT FILENAME>.jar`
+
+####Building
+
+If you just want to use PGN-Extract-Alt, you won't need to build it.
+
+The recommended way of building PGN-Extract-Alt is as follows:
+
+From a Terminal screen, navigate to the directory where you want to download and build PGN-Extract-Alt. Then run `git clone https://github.com/bigtobster/pgn-extract-alt.git`. The application will download (including the pre-built JAR in the target directory). Once this is finished, you'll need to navigate to the project directory with `cd pgn-extract-alt`. The POM.xml file should be in this directory. Firstly, run `mvn clean` followed by `mvn package`. This is likely to take a good 5 minutes or even more. Windows users may find that the build fails due to test failure. This is a known issue. Instead, try `mvn package -DskipTests` which will skip the problematic part of the build process.
+
+Once you have successfully built the application, simplify navigate to `target` to find the JAR.
+
 ## Help and Guides
 
 [Usage Documentation](https://github.com/bigtobster/pgn-extract-alt/wiki/Usage-Documentation)
@@ -38,5 +62,3 @@ _A full explanation can be found [here](https://github.com/bigtobster/pgn-extrac
 **Can I contribute?**
 
 _Yes! Just create a pull request._
-
-
