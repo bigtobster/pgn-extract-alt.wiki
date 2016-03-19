@@ -22,7 +22,7 @@ For more information, see the Usage Documentation.
 
 ####Pre-requisites
 
-You should have the [Java Runtime Environment](http://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html) installed. If you want to build from source, you should also install both [Git](https://git-scm.com/) and [Maven])(https://maven.apache.org/).
+You should have the [Java Runtime Environment](http://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html) installed. If you want to build from source, you should also install both [Git](https://git-scm.com/) and [Maven](https://maven.apache.org/).
 
 ####Installation
 
