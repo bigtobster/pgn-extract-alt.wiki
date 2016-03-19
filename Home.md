@@ -33,10 +33,9 @@ For more information, see the Usage Documentation.
 **What is Engine Correlation Evaluation?**
 
 
-__A full explanation can be found [here](https://github.com/bigtobster/pgn-extract-alt/wiki/Machine-Correlation-Functionality)__
+_A full explanation can be found [here](https://github.com/bigtobster/pgn-extract-alt/wiki/Machine-Correlation-Functionality)_
 
-
-**Can I contribute**
+**Can I contribute?**
 
 _Yes! Just create a pull request._
 
