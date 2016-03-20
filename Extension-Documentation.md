@@ -24,7 +24,7 @@ If you want to extend PGN-Extract-Alt, you will need to download and/or install 
 
 ####PGN-Extract-Alt API Documentation
 
-Extensive technical documentation is available [here](https://github.com/bigtobster/pgn-extract-alt/tree/master/target/site). Open index.html in a web browser. The following artefacts are available:
+Extensive technical documentation is available [here](https://github.com/bigtobster/pgn-extract-alt/tree/master/target/site). Open `index.html` in a web browser. The following artefacts are available:
 
 * Technical Summary
 * Dependencies
