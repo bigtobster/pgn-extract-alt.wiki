@@ -21,4 +21,4 @@ This tutorial will walk you through the process on how to add a filter to PGN-Ex
 ####Step 7 - Implement the Command
 ####Step 8 - Test the New Command Interface
 ####Step 9 - Test the New Filter
-####Step 10 - Rebuild
+####Step 10 - Run Tests and Rebuild
