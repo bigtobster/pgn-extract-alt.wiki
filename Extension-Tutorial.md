@@ -78,7 +78,7 @@ Now all we have to do is add the parameters. Each parameter is annotated as a `C
 
 The second parameter is the case sensitivity switch. This is an optional switch. The default value is `false`.
 
-> `@CliOption(key = CaseSensitivity, help = "Whether case sensitivity is enabled.", mandatory = false, unspecifiedDefaultValue = "false") final boolean isCaseSensitive`
+> `@CliOption(key = "CaseSensitivity", help = "Whether case sensitivity is enabled.", mandatory = false, unspecifiedDefaultValue = "false") final boolean isCaseSensitive`
 
 Note that the Spring Shell interface will suggest inputs to the user (i.e. `false` or `true` for `isCaseSensitive`).
 
@@ -226,9 +226,185 @@ Done!
 
 ####Step 8 - Test the new Command
 
+Now onto testing. Let's start by testing the command. Normally, this is quite code intensive but we can make good use of `TestContext` to make things much easier. A detailed discussion of TestContexts can be found in the [Extension Documentation](https://github.com/bigtobster/pgn-extract-alt/wiki/Extension-Documentation). The point of testing the command is to ensure that the interaction between the interface and the user is as we expect it to be. Testing the actual filter logic is separate and comes later.
+
+Start by going to `src/test/java/com/bigtobster/pgnextractalt/commands`. Create a new class and call it `NameFilterCommandsTest.java`.
+
+Reference the package
+
+> `package com.bigtobster.pgnextractalt.commands;`
+
+Import the TestContext, JUnit and HashMap.
+
+> `import com.bigtobster.pgnextractalt.misc.TestContext;`  
+> `import org.junit.Assert;`  
+> `import org.junit.Test;`  
+> `import java.util.HashMap;`
+
+Add the class signature
+
+> `public class ResultFilterCommandsTest`  
+> `{`  
+> `...`  
+> `}`  
+
+We need to test two things - the Availability Indicator and the Command itself. Let's start with the Availability Indicator.
+
+Create a public method which doesn't return anything. Call it whatever you like but ensure that it's annotated with `Test` so that JUnit picks it up on test execution.
+
+> `@Test`  
+> `public void isFilterByPlayerNamesAvailableTest()`  
+> `{`  
+> `...`  
+> `}`
+
+Each TestContext (which TestCommandContext is a subtype of) is an initialisation of a single PGN-Extract-Alt instance. To create one, simply type:
+
+> `final TestCommandContext testCommandContext = new TestCommandContext();`
+
+We need to create the command we want:
+
+> `final String command = TestCommandContext.buildCommand("filter-player-names");`
+
+We then want to make sure that executing that command fails as we haven't imported any games yet.
+
+> `testCommandContext.assertCommandFails(command);`
+
+Now let's import some games. Take a look in `src/test/resources/imports` for a collection of games. `multi.pgn` is the one that we'll be using. To import it, try the following.
+
+> `testCommandContext.loadPGN(TestContext.MULTI_PGN);`
+
+Now just execute it and make sure we get **something** back. Note that the shell environment returns a `null` string if you try to execute an unavailable command. Additionally, note that we would actually get an error message back from our test as we haven't specified an option for our command. That doesn't matter - the point is that it **isn't** `null`.
+
+> `Assert.assertNotNull(TestCommandContext.COMMAND_FAILS_UNEXPECTEDLY, testCommandContext.executeValidCommand(command));`
+
+That's the Availability Indicator tested. Let's move on to the command itself.
+
+Create another method and annotate it as a `Test` as before.
+
+> `@Test`  
+> `public void testFilterByPlayerName()`  
+> `{`  
+> `...`  
+> `}`  
+
+Create a `TestCommandContext` and import some games. Now is a good time to inspect `multi.pgn` and see what the player names are for each game.
+
+> `final TestCommandContext testCommandContext = new TestCommandContext();`  
+> `testCommandContext.loadPGN(TestContext.MULTI_PGN);`
+
+One of the players in `multi.pgn` is called "Van Weersel, Arlette". If we do a search in this document, we can see that the substring "Van" uniquely identifies this player and therefore this game. This is true both with and without case sensitivity.
+
+`TestCommandContext` can build commands for us. To do this, we need to pass a HashMap of options. The key to each entry in the HashMap is the Option Key. The value is the Option Value. Let's build the command that we need. Let's try it without CaseSensitivity for now.
+
+> `final HashMap<String, String> options = new HashMap<String, String>(2);`  
+> `options.put("Substring", "Van");`
+
+Get and store the calculated final command.
+
+> `final String command = TestCommandContext.buildCommand("filter-player-names", options);`
+
+We know how many games **should** be filtered so we can easily predict an output message.
+
+> `final String expectedOutput = 1 + " " + CommandContext.SUCCESSFULLY_FILTERED_GAMES;`
+
+Now, execute the command and record the output.
+
+> `final String actualOutput = testCommandContext.executeValidCommand(command);`
+
+Now just make sure that `actualOutput` matches `expectedOutput`.
+
+> `TestCommandContext.assertOutputMatchesPredicted(actualOutput, expectedOutput);`
+
+As you can see, `TestCommandContext` is a very powerful class for testing. Now is a good time to take a look through it and get an idea of what it can do.
+
+We should also test the CaseSensitive option. Implement that now before moving on to the next step.
 
 ####Step 9 - Test the new Filter
+
+Go to `src/test/java/com/bigtobster/pgnextractalt/filters`. Create a new class called `PlayerNameFilterTest.java`.
+
+Reference the package
+
+> `package com.bigtobster.pgnextractalt.filters;`
+
+Import the Chesspresso, JUnit and PGN-Extract-Alt classes that we need
+
+> `import chesspresso.game.Game;`  
+> `import com.bigtobster.pgnextractalt.chess.ChessFilterer;`  
+> `import com.bigtobster.pgnextractalt.misc.TestContext;`  
+> `import org.junit.Assert;`  
+> `import org.junit.Test;`
+
+Define the class signature
+
+> `public class ResultFilterTest`
+> `{`
+> `...`
+> `}`
+
+There's a whole range of test cases we should do here including:
+
+* Filtering all games
+* Filtering some games
+* Filtering no games
+* CaseSensitivity on and off
+* Weird substrings
+
+For the sake of brevity, we will only test that we can filter out none of the games with a string that isn't in the names of the players in `multi.pgn`. Fulfilling the rest of the tests is left up to you.
+
+Let's the define the test signature. Don't forget the annotation.
+
+> `@Test`  
+> `public void filterPlayerNameNoGamesRemovedTest()`
+
+All the packages have a `TestContext` and `Filters` is no different. Let's import some games.
+
+> `final TestFilterContext testFilterContext = new TestFilterContext();`  
+> `testFilterContext.loadPGN(TestContext.MULTI_PGN);`
+
+Now we need to find a string that definitely isn't in the names of the players in `multi.pgn`. `abc` ought to do it. Let's build a filter for that.
+
+> `final PlayerNameFilter playerNameFilter = new PlayerNameFilter();`
+> `playerNameFilter.setSubstring("abc");`
+
+TestContexts carry live instances of the `Chess` objects around with them. Let's get the `ChessFilterer` out.
+
+> `final ChessFilterer chessFilterer = testFilterContext.getChessFilterer();`
+
+Now load our filter in.
+
+> `chessFilterer.loadFilter(resultFilter);`
+
+Now we can simply assert what the outcome should be
+
+Assert.assertEquals(TestFilterContext.GAMES_FILTERED_DIFFERENT_EXP, (long) 0, (long) chessFilterer.run());
+
+That's the first test done! Go ahead and finish the rest of the test suite before moving on.
+
 ####Step 10 - Run Tests and Rebuild
+
+OK so now we have built a command, a filter and a test suite. Now we just need to run the tests and build the new JAR. Maven makes this really easy to do.
+
+Open a terminal in the root of the cloned folder. A file called `pom.xml` should be there. Take a look through it if you're interested but there is no need to.
+
+Firstly, let's get rid of the pre-compiled JAR and the documentation that we downloaded.
+
+`mvn clean`
+
+Now generate the package
+
+`mvn install`
+
+This might take a bit of time. The test suite is pretty comprehensive - and you've just added to it!
+
+Finally, just regenerate the documentation.
+
+`mvn site`
+
+That's it! In the `target` folder, you should see a JAR file. Simply run the normal `java -jar <file>.jar` and use the new functionality. See the screenshot below for an example session with what you've just built.
+
+Congratulations. You've created a module for PGN-Extract-Alt!
 
 ##Output
 
