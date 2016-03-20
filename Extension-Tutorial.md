@@ -214,11 +214,11 @@ Set the parameters using our setters.
 
 Now load the filter into our auto-wired `ChessFilterer`.
 
-> `this.chessFilterer.loadFilter(playerNameFilter);`
+> `this.chessFilter.loadFilter(playerNameFilter);`
 
 Run the `ChessFilterer` and capture the amount of removed games (calculated for you by `ChessFilterer`).
 
-> `final int removedGames = chessFilterer.run();`
+> `final int removedGames = chessFilter.run();`
 
 Now just return a message back to the user. Note the use of CommandContext to get a standardised response string.
 
