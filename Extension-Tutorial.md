@@ -198,7 +198,35 @@ Then, for every game, we want to get the name for both the white and black playe
 > `}`  
 
 ####Step 7 - Implement the Command
+
+Nearly done! No we just have to go back to our new command in `NameFilterCommands` and implement it.
+
+Let's start by creating a new instance of our filter in `filterPlayerNames`.
+
+> `final PlayerNameFilter playerNameFilter = new PlayerNameFilter();`
+
+Set the parameters using our setters.
+
+> `playerNameFilter.setCaseSensitiveMode(isCaseSensitive);`  
+> `playerNameFilter.setSubstring(nameSubstring);`
+
+Now load the filter into our auto-wired `ChessFilterer`.
+
+> `this.chessFilterer.loadFilter(playerNameFilter);`
+
+Run the `ChessFilterer` and capture the amount of removed games (calculated for you by `ChessFilterer`).
+
+> `final int removedGames = chessFilterer.run();`
+
+Now just return a message back to the user.
+
+> `return removedGames + " " + CommandContext.SUCCESSFULLY_FILTERED_GAMES;`
+
+Done!
+
 ####Step 8 - Test the New Command Interface
+
+
 ####Step 9 - Test the New Filter
 ####Step 10 - Run Tests and Rebuild
 ***
