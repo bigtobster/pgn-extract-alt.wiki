@@ -267,7 +267,7 @@ Each TestContext (which TestCommandContext is a subtype of) is an initialisation
 We need to create the command we want:
 
 > `final HashMap<String, String> options = new HashMap<String, String>(1);`  
-> `options.put("Substring", "");`  
+> `options.put("Substring", "abc");`  
 > `final String command = TestCommandContext.buildCommand("filter-player-names", options);`
 
 Don't worry about the HashMap for the minute. You might be able to guess what it does but all will be revealed later on.
