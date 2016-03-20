@@ -224,7 +224,7 @@ Now just return a message back to the user.
 
 Done!
 
-####Step 8 - Test the new Command Interface
+####Step 8 - Test the new Command
 
 
 ####Step 9 - Test the new Filter
