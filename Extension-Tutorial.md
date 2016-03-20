@@ -245,7 +245,7 @@ Import the TestContext, JUnit and HashMap.
 
 Add the class signature
 
-> `public class ResultFilterCommandsTest`  
+> `public class NameFilterCommandsTest`  
 > `{`  
 > `...`  
 > `}`  
@@ -340,7 +340,7 @@ Import the Chesspresso, JUnit and PGN-Extract-Alt classes that we need
 
 Define the class signature
 
-> `public class ResultFilterTest`  
+> `public class NameFilterTest`  
 > `{`  
 > `...`  
 > `}`
@@ -376,7 +376,7 @@ TestContexts carry live instances of the `Chess` objects around with them. Let's
 
 Now load our filter in.
 
-> `chessFilterer.loadFilter(resultFilter);`
+> `chessFilterer.loadFilter(playerNameFilter);`
 
 Now we can simply assert what the outcome should be
 
