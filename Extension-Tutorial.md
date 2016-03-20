@@ -224,10 +224,10 @@ Now just return a message back to the user.
 
 Done!
 
-####Step 8 - Test the New Command Interface
+####Step 8 - Test the new Command Interface
 
 
-####Step 9 - Test the New Filter
+####Step 9 - Test the new Filter
 ####Step 10 - Run Tests and Rebuild
 
 ##Output
