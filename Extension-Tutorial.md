@@ -312,7 +312,7 @@ Get and store the calculated final command.
 
 We know how many games **should** be filtered so we can easily predict an output message.
 
-> `final String expectedOutput = 1 + " " + CommandContext.SUCCESSFULLY_FILTERED_GAMES;`
+> `final String expectedOutput = 4 + " " + CommandContext.SUCCESSFULLY_FILTERED_GAMES;`
 
 Now, execute the command and record the output.
 
@@ -384,7 +384,7 @@ Now load our filter in.
 
 Now we can simply assert what the outcome should be
 
-> `Assert.assertEquals(TestFilterContext.GAMES_FILTERED_DIFFERENT_EXP, (long) 0, (long) chessFilterer.run());`
+> `Assert.assertEquals(TestFilterContext.GAMES_FILTERED_DIFFERENT_EXP, (long) testFilterContext.getChessIO().getGames().size(), (long) chessFilterer.run());`
 
 That's the first test done! Go ahead and finish the rest of the test suite before moving on.
 
