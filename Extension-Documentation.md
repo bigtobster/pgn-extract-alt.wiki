@@ -159,7 +159,7 @@ A "Game Modifier" is a feature of PGN-Extract-Alt which modifies a game but does
 3. Add a new command availability indicator to the class. It must be public, return a boolean and be annotated with `@CliAvailabilityIndicator(<command>)`.  
 4. Implement the command availability indicator method with the conditions of when your new command will be available to the user user. Typically, this is simply `return this.commandContext.getChessIO().isPGNImported();`.
 5. Add and define a new chess class in chess package. Implementation of this class is highly dependent on the functionality.
-6. Add your chess class as a Spring Bean. See below on how to do this.
+6. Add your chess class as a Spring Bean. See the "`spring-shell-plugin.xml`" subsection below for a description of how to do this.
 7. Test your command class in commands package
 8. Test your chess class in chess package
 9. Rebuild (and run the tests) with `mvn clean` followed by `mvn install`
