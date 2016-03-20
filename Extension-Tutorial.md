@@ -378,7 +378,7 @@ Now load our filter in.
 
 Now we can simply assert what the outcome should be
 
-Assert.assertEquals(TestFilterContext.GAMES_FILTERED_DIFFERENT_EXP, (long) 0, (long) chessFilterer.run());
+> `Assert.assertEquals(TestFilterContext.GAMES_FILTERED_DIFFERENT_EXP, (long) 0, (long) chessFilterer.run());`
 
 That's the first test done! Go ahead and finish the rest of the test suite before moving on.
 
