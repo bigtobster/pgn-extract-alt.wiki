@@ -33,6 +33,7 @@ Add the reference to the package:
 Then import the required Chesspresso and Spring libraries
 
 > `import com.bigtobster.pgnextractalt.chess.ChessFilterer;`  
+> `import com.bigtobster.pgnextractalt.filters.PlayerNameFilter;`  
 > `import org.springframework.beans.factory.annotation.Autowired;`  
 > `import org.springframework.shell.core.CommandMarker;`  
 > `import org.springframework.shell.core.annotation.CliAvailabilityIndicator;`  
