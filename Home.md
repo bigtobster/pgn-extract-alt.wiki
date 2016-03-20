@@ -28,6 +28,8 @@ You should have the [Java Runtime Environment](http://www.oracle.com/technetwork
 
 Simply go [here](https://github.com/bigtobster/pgn-extract-alt/tree/master/target) and download the JAR file. The JAR is entirely self contained. No further installation is necessary.
 
+Note that currently only 64-bit systems are supported.
+
 ####Running
 
 Open a Terminal window/Command Prompt. Navigate to the directory where the JAR has been download to then simply type the following command:
