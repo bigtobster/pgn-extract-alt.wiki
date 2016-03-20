@@ -218,7 +218,7 @@ Run the `ChessFilterer` and capture the amount of removed games (calculated for 
 
 > `final int removedGames = chessFilterer.run();`
 
-Now just return a message back to the user.
+Now just return a message back to the user. Note the use of CommandContext to get a standardised response string.
 
 > `return removedGames + " " + CommandContext.SUCCESSFULLY_FILTERED_GAMES;`
 
