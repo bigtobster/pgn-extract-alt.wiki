@@ -338,9 +338,9 @@ Import the Chesspresso, JUnit and PGN-Extract-Alt classes that we need
 
 Define the class signature
 
-> `public class ResultFilterTest`
-> `{`
-> `...`
+> `public class ResultFilterTest`  
+> `{`  
+> `...`  
 > `}`
 
 There's a whole range of test cases we should do here including:
