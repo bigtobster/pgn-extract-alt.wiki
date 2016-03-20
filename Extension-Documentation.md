@@ -99,27 +99,37 @@ Testing a Spring Shell command follows this pattern:
 > `//Create a new instance of PGN-Extract-Alt`  
 > `final TestCommandContext testCommandContext = new TestCommandContext();`
 
-> `//Import test game(s)`
-
+> `//Import test game(s)`  
 > `testCommandContext.loadPGN(TestContext.SINGLE_PGN);`
 
-> `//Construct a command (which may or may not be valid)`
-
+> `//Construct a command (which may or may not be valid)`  
 > `String finalCommand = EvaluateCommandsTest.buildEvaluateMachineCorrelationCommand(- 25, 10, true);`
 
-> `//Run the command`
-
+> `//Run the command`  
 > `String actualOutput = testCommandContext.executeValidCommand(finalCommand);`
 
-> `//Predict the output`
-
+> `//Predict the output`  
 > `String predictedOutput = EvaluateCommands.FAILED_EVALUATION + EvaluateCommandsTest.SPACE + EvaluateCommands.DEPTH_OPTION + EvaluateCommandsTest.SPACE + EvaluateCommand.PARAMETER_MUST_BE_GREATER_THAN_0;`
 
-> `//Test the output`
-
+> `//Test the output`  
 > `TestCommandContext.assertOutputMatchesPredicted(actualOutput, predictedOutput);`
 
 ####Test Games
+
+The test suites use a range of different PGN files as test games. The full collection of PGN games can be found [here](https://github.com/bigtobster/pgn-extract-alt/tree/master/src/test/resources/imports).
+
+Each PGN in the list of test games above is defined in the [TestContext](https://github.com/bigtobster/pgn-extract-alt/blob/master/src/test/java/com/bigtobster/pgnextractalt/misc/TestContext.java) class simply as an immutable static String. If you need to add further games, do remember to populate this class to maintain this development pattern. However, the existing range of games is fairly comprehensive and care should be taken to avoid duplication.
+
+To import a game in the Commands package, use the following structure:
+
+> `final TestCommandContext testCommandContext = new TestCommandContext();`  
+> `testCommandContext.loadPGN(TestContext.\<INSERT_PGN_FILENAME_REF\>);`
+
+Note that it is recommended to simply build and modify empty games to test the Chess package. The below is a good example of this practice:
+
+> `final Game testGame = new Game();`  
+> `testGame.setTag(ChessTagModderTest.TEST_KEY, ChessTagModderTest.OLD_TEST_VALUE);`  
+> `Assert.assertTrue(ChessTagModderTest.TAG_FAILED_TO_INSERT, testGame.getTags().length > 0);`
 
 ###Filter Development Pattern
 
