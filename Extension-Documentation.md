@@ -152,7 +152,7 @@ A full tutorial for developing a filter can be found [here](https://github.com/b
 
 ####Game Modifier Development Pattern
 
-A "Game Modifier" is a feature of PGN-Extract-Alt which modifies a game but does not filter a game. It is HIGHLY recommended that for purposes of functionality purity, a function should not be able to both modify AND filter a game. It either does one or the other. Machine Correlation and Tag Insertion are examples of features which are Game Modifiers.
+A "Game Modifier" is a feature of PGN-Extract-Alt which modifies a game but does not filter a game. It is **HIGHLY** recommended that for purposes of functionality purity, a function should not be able to both modify **AND** filter a game. It either does one or the other. Machine Correlation and Tag Insertion are examples of features which are Game Modifiers.
 
 1. Add a new Spring Shell Command class in commands package. Ensure the class is annotated with `@Component` and that it implements `CommandMarker`. Note that an existing class may already exist which is suitable for your functionality!  
 2. Add a new command to the class. It must be public and return a String. It must also be annotated with `@CliCommand(value=<command>, help=<help_message>)`.  
