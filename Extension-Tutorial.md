@@ -188,7 +188,7 @@ Then, for every game, we want to get the name for both the white and black playe
 > `  }`  
 > `  else`  
 > `  {`  
-> `  whitePlayer = game.getWhite.toLower();`  
+> `  whitePlayer = game.getWhite().toLower();`  
 > `  blackPlayer = game.getBlack().toLower();`  
 > `  nameSubstring = substring.toLower();`  
 > `  }`  
