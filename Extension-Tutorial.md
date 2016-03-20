@@ -95,9 +95,108 @@ The method interface should now look like this:
 
 
 ####Step 3 - Add a New Spring Shell Command Availability Indicator
+
+The Command Availability Indicator tells the Spring Shell when this command can be used by the user. The method must be public and return a boolean. You can name it whatever you like.
+
+> `public boolean isFilterDuplicatesAvailable()`
+
+We need to annotate it as a `CliAvailabilityIndicator` for the command we specified earlier.
+
+> `@CliAvailabilityIndicator("filter-player-names")`
+
 ####Step 4 - Implement the Command Availability Indicator
+
+We only want this command to be available when some games have been imported. We can therefore implement it simply with this line of code.
+
+> `return this.commandContext.getChessIO().isPGNImported();`
+
+Put simply, this checks if any games have been imported. As a good learning exercise, follow the call chain in the source. Note our use of the auto-wired `CommandContext`.
+
+Our final Command Availability Indicator looks like this:
+
+> `@CliAvailabilityIndicator("filter-player-names")`  
+> `public boolean isFilterDuplicatesAvailable()`  
+> `{`  
+> 	`return this.commandContext.getChessIO().isPGNImported();`  
+> `}`  
+
+For now, we're finished with `NameFilterCommands.java`. We will finish the `filterPlayerNames` method in a little while.
+
 ####Step 5 - Add a New Filter Class
+
+Go to `src/main/java/com/bigtobster/pgnextractalt/filters` and create a new class called `PlayerNameFilter.java`.
+
+Reference the package:
+
+`package com.bigtobster.pgnextractalt.filters;`
+
+Import the libraries that we need:
+
+> `import chesspresso.game.Game;`  
+> `import java.util.ArrayList;`
+
+Now simply mark that this class implements the `Filter` interface:
+
+> `public class PlayerNameFilter implements Filter`
+
+The `Filter` interface is in the `filters` package. Now is a good time to take a quick look at it.
+
+In order to satisfy the `Filter` interface, we have to implement a method with the following signature:
+
+> `public ArrayList<Game> filter(final ArrayList<Game> games)`
+
+Insert a method with this signature. This method will remove the games from the parameter `games` and return the result.
+
 ####Step 6 - Implement the Filter
+
+We need to be able to pass in our parameters to the filter. Let's create a field for both our substring and our case sensitivity parameters within the filter.
+
+> `private String substring;`  
+> `private boolean isCaseSensitiveMode;`  
+
+Now just create simple public setters for both fields.
+
+> `public void setSubstring(final String newSubstring)`  
+> `{`  
+> 	`this.substring = newSubstring;`  
+> `}`  
+> 
+> `public void setCaseSensitiveMode(final boolean newMode)`  
+> `{`  
+> 	`this.isCaseSensitiveMode = newMode;`  
+> `}`  
+
+Now we get to the core of what we're trying to do. A good exercise for the ambitious reader is to stop the tutorial here, have a go by reading the documentation and come back once you have implemented this method.
+
+First, we will create an empty list of games which all games that pass the test will be added to.
+
+> `final ArrayList<Game> newGames = new ArrayList<Game>(games.size());`
+
+Then, for every game, we want to get the name for both the white and black player. We will add that game if and only if the game contains the substring that we're interested in. Note that only ignore the case when `isCaseSensitiveMode` is disabled.
+
+> `for(final Game game : games)`  
+> `{`  
+> `  String whitePlayer; `  
+> `  String blackPlayer;`  
+> `  String nameSubstring;`  
+> `  if(isCaseSensitiveMode)`  
+> `  {`  
+> `  whitePlayer = game.getWhite();`  
+> `  blackPlayer = game.getBlack();`  
+> `  nameSubstring = substring;`  
+> `  }`  
+> `  else`  
+> `  {`  
+> `  whitePlayer = game.getWhite.toLower();`  
+> `  blackPlayer = game.getBlack().toLower();`  
+> `  nameSubstring = substring.toLower();`  
+> `  }`  
+> `  if(whitePlayer.contains(nameSubstring) || blackPlayer.contains(nameSubstring))`  
+> `  {`  
+> `    newGames.add(game);`  
+> `  }`  
+> `}`  
+
 ####Step 7 - Implement the Command
 ####Step 8 - Test the New Command Interface
 ####Step 9 - Test the New Filter
