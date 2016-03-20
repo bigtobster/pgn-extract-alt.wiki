@@ -1,6 +1,6 @@
 # How To Extend PGN-Extract-Alt
 
-This document aims to supply developers for general information on how to extend PGN-Extract-Alt as well as information on how it works overall. If you just want to develop a filter, scan this document and then take a look at the [tutorial](https://github.com/bigtobster/pgn-extract-alt/wiki/Extension-Tutorial).
+This document aims to supply developers for general information on how to extend PGN-Extract-Alt as well as information on how it works overall. If you just want to get started, scan this document and then take a look at the [tutorial](https://github.com/bigtobster/pgn-extract-alt/wiki/Extension-Tutorial).
 
 ####Pre-requisites
 
