@@ -357,7 +357,7 @@ There's a whole range of test cases we should do here including:
 * CaseSensitivity on and off
 * Weird substrings
 
-For the sake of brevity, we will only test that we can filter out none of the games with a string that isn't in the names of the players in `multi.pgn`. Fulfilling the rest of the tests is left up to you.
+For the sake of brevity, we will only test that we can filter out all of the games with a string that isn't in the names of the players in `multi.pgn`. Fulfilling the rest of the tests is left up to you.
 
 Let's the define the test signature. Don't forget the annotation.
 
