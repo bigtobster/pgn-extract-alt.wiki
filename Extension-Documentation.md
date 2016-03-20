@@ -144,7 +144,7 @@ A full tutorial for developing a filter can be found [here](https://github.com/b
 7. Go back and implement the CLI Command method using your new filter. To execute it, use the ChessFilterer class.  
 8. Test your command class in commands package
 9. Test your filter class in filter package
-10. Rebuild with `mvn clean` followed by `mvn install`
+10. Rebuild (and run the tests) with `mvn clean` followed by `mvn install`
 
 ####Game Modifier Development Pattern
 
