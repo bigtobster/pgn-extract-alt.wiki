@@ -96,7 +96,7 @@ PGN-Extract-Alt uses the popular and well documented JUnit testing framework. Wh
 
 Testing a Spring Shell command follows this pattern:
 
-> `//Create a new instance of PGN-Extract-Alt`
+> `//Create a new instance of PGN-Extract-Alt`  
 > `final TestCommandContext testCommandContext = new TestCommandContext();`
 
 > `//Import test game(s)`
