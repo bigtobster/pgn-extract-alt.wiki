@@ -229,4 +229,7 @@ Done!
 
 ####Step 9 - Test the New Filter
 ####Step 10 - Run Tests and Rebuild
-***
+
+##Output
+
+INSERT SCREENSHOT HERE
