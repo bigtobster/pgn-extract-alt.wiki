@@ -37,6 +37,7 @@ Then import the required Chesspresso and Spring libraries
 > `import org.springframework.shell.core.CommandMarker;`  
 > `import org.springframework.shell.core.annotation.CliAvailabilityIndicator;`  
 > `import org.springframework.shell.core.annotation.CliCommand;`  
+> `import org.springframework.shell.core.annotation.CliOption;`  
 > `import org.springframework.stereotype.Component;`  
 
 Declare the class, annotate it as a Spring Shell component and have it implement the Spring Shell interface `CommandMarker`.
