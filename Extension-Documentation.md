@@ -131,9 +131,26 @@ Note that it is recommended to simply build and modify empty games to test the C
 > `testGame.setTag(ChessTagModderTest.TEST_KEY, ChessTagModderTest.OLD_TEST_VALUE);`  
 > `Assert.assertTrue(ChessTagModderTest.TAG_FAILED_TO_INSERT, testGame.getTags().length > 0);`
 
-###Filter Development Pattern
+####Filter Development Pattern
 
-###Game Modifier Development Pattern
+A full tutorial for developing a filter can be found [here](https://github.com/bigtobster/pgn-extract-alt/wiki/Extension-Tutorial). Below is a somewhat abbreviated and simplified series of signposts to guide the experienced developer:
+
+1. Add a new Spring Shell Command class in commands package. Ensure the class is annotated with `@Component` and that it implements `CommandMarker`. Note that an existing class may already exist which is suitable for your functionality!  
+2. Add a new command to the class. It must be public and return a String. It must also be annotated with `@CliCommand(value=\<command\>, help=\<help_message\>)`.  
+3. Add a new command availability indicator to the class. It must be public, return a boolean and be annotated with `@CliAvailabilityIndicator(\<command\>)`.  
+4. Implement the command availability indicator method with the conditions of when your new command will be available to the user user. Typically, this is simply `return this.commandContext.getChessIO().isPGNImported();`.
+5. Add a new class to the filters package. It must implement the filter interface.  
+6. Implement the `public ArrayList\<Game\> filter` method with whatever functionality you desire. The returned `ArrayList\<Game\>` will be the list of games that remain in the application after filtering.  
+7. Go back and implement the CLI Command method using your new filter. To execute it, use the ChessFilterer class.  
+8. Test your command class in commands package
+9. Test your filter class in filter package
+10. Rebuild with `mvn clean` followed by `mvn install`
+
+####Game Modifier Development Pattern
+
+Add and define a new chess class in chess package (filters go in the filter package)  
+Add your chess class as a Spring Bean (ignore for filters)  
+Test your chess class in chess package  
 
 ####`spring-shell-plugin.xml`
 This [document](https://github.com/bigtobster/pgn-extract-alt/blob/master/src/main/resources/META-INF/spring/spring-shell-plugin.xml) defines the beans used in the Spring Shell. Components are parts of the Spring Shell and are unlikely to require extension beyond what has already been created. However, any new classes added to the `chess` package should be registered as a bean in this document. Note the syntax:
