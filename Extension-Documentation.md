@@ -65,6 +65,8 @@ The source code is divided into 4 distinct packages:
 * `core` - For project dependent classes
 * `uciEngine` - For engine classes
 
+In the vast majority of cases, the final 2 packages will be irrelevant and can be ignored.
+
 ####Contexts
 
 PGN-Extract-Alt makes use of Context classes. Context classes such as [ChessContext](https://github.com/bigtobster/pgn-extract-alt/blob/master/src/main/java/com/bigtobster/pgnextractalt/chess/ChessContext.java) and [TestCommandContext](https://github.com/bigtobster/pgn-extract-alt/blob/master/src/test/java/com/bigtobster/pgnextractalt/commands/TestCommandContext.java) hold core bits of data and functionality for a package that are then shared across the classes. This increases code reuse and reduces the mental burden of having to remember which particular utility belongs in a certain class. It is recommended that developers make good use of the Context classes and extend them as appropriate.
