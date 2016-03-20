@@ -267,6 +267,10 @@ Each TestContext (which TestCommandContext is a subtype of) is an initialisation
 We need to create the command we want:
 
 > `final String command = TestCommandContext.buildCommand("filter-player-names");`
+> `final HashMap<String, String> options = new HashMap<String, String>(1);`
+> `options.put("Substring", "");`
+
+Don't worry about the HashMap for the minute. You might be able to guess what it does but all will be revealed later on.
 
 We then want to make sure that executing that command fails as we haven't imported any games yet.
 
@@ -276,7 +280,7 @@ Now let's import some games. Take a look in `src/test/resources/imports` for a c
 
 > `testCommandContext.loadPGN(TestContext.MULTI_PGN);`
 
-Now just execute it and make sure we get **something** back. Note that the shell environment returns a `null` string if you try to execute an unavailable command. Additionally, note that we would actually get an error message back from our test as we haven't specified an option for our command. That doesn't matter - the point is that it **isn't** `null`.
+Now just execute it and make sure we get **something** back. Note that the shell environment returns a `null` string if you try to execute an unavailable command. Additionally, note that we don't care what we get back in this case as long as it's not `null`.
 
 > `Assert.assertNotNull(TestCommandContext.COMMAND_FAILS_UNEXPECTEDLY, testCommandContext.executeValidCommand(command));`
 
