@@ -365,7 +365,7 @@ All the packages have a `TestContext` and `Filters` is no different. Let's impor
 
 Now we need to find a string that definitely isn't in the names of the players in `multi.pgn`. `abc` ought to do it. Let's build a filter for that.
 
-> `final PlayerNameFilter playerNameFilter = new PlayerNameFilter();`
+> `final PlayerNameFilter playerNameFilter = new PlayerNameFilter();`  
 > `playerNameFilter.setSubstring("abc");`
 
 TestContexts carry live instances of the `Chess` objects around with them. Let's get the `ChessFilterer` out.
