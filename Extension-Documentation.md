@@ -126,14 +126,18 @@ Each PGN in the list of test games above is defined in the [TestContext](https:/
 
 To import a game in the Commands package, use the following structure:
 
-> `final TestCommandContext testCommandContext = new TestCommandContext();`  
-> `testCommandContext.loadPGN(TestContext.<INSERT_PGN_FILENAME_REF>);`
+```java
+final TestCommandContext testCommandContext = new TestCommandContext();
+testCommandContext.loadPGN(TestContext.<INSERT_PGN_FILENAME_REF>);
+```
 
 Note that it is recommended to simply build and modify empty games to test the Chess package. The below is a good example of this practice:
 
-> `final Game testGame = new Game();`  
-> `testGame.setTag(ChessTagModderTest.TEST_KEY, ChessTagModderTest.OLD_TEST_VALUE);`  
-> `Assert.assertTrue(ChessTagModderTest.TAG_FAILED_TO_INSERT, testGame.getTags().length > 0);`
+```java
+final Game testGame = new Game();
+testGame.setTag(ChessTagModderTest.TEST_KEY, ChessTagModderTest.OLD_TEST_VALUE);
+Assert.assertTrue(ChessTagModderTest.TAG_FAILED_TO_INSERT, testGame.getTags().length > 0);
+```
 
 ####Filter Development Pattern
 
@@ -169,4 +173,6 @@ A "Game Modifier" is a feature of PGN-Extract-Alt which modifies a game but does
 ####`spring-shell-plugin.xml`
 This [document](https://github.com/bigtobster/pgn-extract-alt/blob/master/src/main/resources/META-INF/spring/spring-shell-plugin.xml) defines the beans used in the Spring Shell. Components are parts of the Spring Shell and are unlikely to require extension beyond what has already been created. However, any new classes added to the `chess` package should be registered as a bean in this document. Note the syntax:
 
-`<bean id="variableName" class="BeanClass"/>` i.e. `<bean id="chessEvaluator" class="com.bigtobster.pgnextractalt.chess.ChessEvaluator"/>`
+```xml
+<bean id="variableName" class="BeanClass"/>` i.e. `<bean id="chessEvaluator" class="com.bigtobster.pgnextractalt.chess.ChessEvaluator"/>
+```
