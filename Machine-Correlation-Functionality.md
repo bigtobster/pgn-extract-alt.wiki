@@ -7,7 +7,9 @@ PGN-Extract-Alt is packaged with Stockfish 7 which is an open-source, strong UCI
 
 ####Syntax
 
-`evaluate-machine-correlation [--Depth <Positive_Integer>] [--Wait <Positive_Integer>] [--Force <true/false>]`
+```bash
+evaluate-machine-correlation [--Depth <Positive_Integer>] [--Wait <Positive_Integer>] [--Force <true/false>]
+```
 
 ####Options
  
