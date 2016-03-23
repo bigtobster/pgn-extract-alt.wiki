@@ -174,5 +174,10 @@ A "Game Modifier" is a feature of PGN-Extract-Alt which modifies a game but does
 This [document](https://github.com/bigtobster/pgn-extract-alt/blob/master/src/main/resources/META-INF/spring/spring-shell-plugin.xml) defines the beans used in the Spring Shell. Components are parts of the Spring Shell and are unlikely to require extension beyond what has already been created. However, any new classes added to the `chess` package should be registered as a bean in this document. Note the syntax:
 
 ```xml
-<bean id="variableName" class="BeanClass"/>` i.e. `<bean id="chessEvaluator" class="com.bigtobster.pgnextractalt.chess.ChessEvaluator"/>
+<bean id="variableName" class="BeanClass"/>`
+```
+
+Example:
+```xml
+<bean id="chessEvaluator" class="com.bigtobster.pgnextractalt.chess.ChessEvaluator"/>
 ```
