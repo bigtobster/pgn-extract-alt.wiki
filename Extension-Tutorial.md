@@ -438,6 +438,7 @@ public class NameFilterTest
 {
     ...
 }
+```
 
 There's a whole range of test cases we should do here including:
 
