@@ -98,23 +98,25 @@ PGN-Extract-Alt uses the popular and well documented JUnit testing framework. Wh
 
 Testing a Spring Shell command follows this pattern:
 
-> `//Create a new instance of PGN-Extract-Alt`  
-> `final TestCommandContext testCommandContext = new TestCommandContext();`
+```java
+//Create a new instance of PGN-Extract-Alt
+final TestCommandContext testCommandContext = new TestCommandContext();
 
-> `//Import test game(s)`  
-> `testCommandContext.loadPGN(TestContext.SINGLE_PGN);`
+//Import test game(s)
+testCommandContext.loadPGN(TestContext.SINGLE_PGN);
 
-> `//Construct a command (which may or may not be valid)`  
-> `String finalCommand = EvaluateCommandsTest.buildEvaluateMachineCorrelationCommand(- 25, 10, true);`
+//Construct a command (which may or may not be valid)
+String finalCommand = EvaluateCommandsTest.buildEvaluateMachineCorrelationCommand(- 25, 10, true);
 
-> `//Run the command`  
-> `String actualOutput = testCommandContext.executeValidCommand(finalCommand);`
+//Run the command
+String actualOutput = testCommandContext.executeValidCommand(finalCommand);
 
-> `//Predict the output`  
-> `String predictedOutput = EvaluateCommands.FAILED_EVALUATION + EvaluateCommandsTest.SPACE + EvaluateCommands.DEPTH_OPTION + EvaluateCommandsTest.SPACE + EvaluateCommand.PARAMETER_MUST_BE_GREATER_THAN_0;`
+//Predict the output
+String predictedOutput = EvaluateCommands.FAILED_EVALUATION + EvaluateCommandsTest.SPACE + EvaluateCommands.DEPTH_OPTION + EvaluateCommandsTest.SPACE + EvaluateCommand.PARAMETER_MUST_BE_GREATER_THAN_0;
 
-> `//Test the output`  
-> `TestCommandContext.assertOutputMatchesPredicted(actualOutput, predictedOutput);`
+//Test the output
+TestCommandContext.assertOutputMatchesPredicted(actualOutput, predictedOutput);
+```
 
 ####Test Games
 
