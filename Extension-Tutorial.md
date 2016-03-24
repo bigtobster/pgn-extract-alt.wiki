@@ -20,6 +20,14 @@ This tutorial is intended as a learning exercise. The resultant code will not be
 * A Terminal Application
 * A working understanding of Java
 
+####Code Samples
+All of the code for this tutorial can be downloaded below:
+
+* [NameFilterCommands.java](http://pastebin.com/download/yxFYMv3p)
+* [NameFilterCommandsTest.java](http://pastebin.com/download/M53VpRPH)
+* [PlayerNameFilter.java](http://pastebin.com/download/FffMZ42u)
+* [PlayerNameFilterTest.java](http://pastebin.com/download/JdRAz5ie)
+
 ##Let's Do It
 
 ####Step 1 - Add a New Spring Shell Command Class
