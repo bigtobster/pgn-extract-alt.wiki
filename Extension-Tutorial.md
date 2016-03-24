@@ -24,9 +24,9 @@ This tutorial is intended as a learning exercise. The resultant code will not be
 All of the code for this tutorial can be downloaded below:
 
 * [NameFilterCommands.java](http://pastebin.com/raw/yxFYMv3p)
-* [NameFilterCommandsTest.java](http://pastebin.com/download/M53VpRPH)
-* [PlayerNameFilter.java](http://pastebin.com/download/FffMZ42u)
-* [PlayerNameFilterTest.java](http://pastebin.com/download/JdRAz5ie)
+* [NameFilterCommandsTest.java](http://pastebin.com/raw/M53VpRPH)
+* [PlayerNameFilter.java](http://pastebin.com/raw/FffMZ42)
+* [PlayerNameFilterTest.java](http://pastebin.com/raw/JdRAz5ie)
 
 ##Let's Do It
 
