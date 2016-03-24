@@ -23,7 +23,7 @@ This tutorial is intended as a learning exercise. The resultant code will not be
 ####Code Samples
 All of the code for this tutorial can be downloaded below:
 
-* [NameFilterCommands.java](http://pastebin.com/download/yxFYMv3p)
+* [NameFilterCommands.java](http://pastebin.com/raw/yxFYMv3p)
 * [NameFilterCommandsTest.java](http://pastebin.com/download/M53VpRPH)
 * [PlayerNameFilter.java](http://pastebin.com/download/FffMZ42u)
 * [PlayerNameFilterTest.java](http://pastebin.com/download/JdRAz5ie)
