@@ -17,7 +17,7 @@ The Machine Correlation functionality is parameterised by 3 values:
  
  * **Depth** - The number of moves ahead that the engine will assess. Higher values produce stronger play from the engine but are more computationally intensive. The default is 13 which is moderately intensive. Very strong players will find an engine playing at depth 20 challenging.
 
- * **Wait** - The amount of time the machine should sleep whilst waiting for the engine to calculate. Increase for higher depths. Note that this value is adjusted over time so don't fret over it. The default is usually fine except for high depths (18+).
+ * **Wait** - The amount of time the machine should sleep whilst waiting for the engine to calculate. Increase for higher depths. Note that this value is adjusted over time so don't fret over it. The default of 20 is usually fine except for high depths (> 18) or low depths (< 5).
 
 * **Force** - Whether to overwrite any existing evaluations. The default value is false.
 
